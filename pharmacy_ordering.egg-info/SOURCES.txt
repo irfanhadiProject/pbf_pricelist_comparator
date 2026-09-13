@@ -1,0 +1,9 @@
+README.md
+pyproject.toml
+app/__init__.py
+app/main.py
+pharmacy_ordering.egg-info/PKG-INFO
+pharmacy_ordering.egg-info/SOURCES.txt
+pharmacy_ordering.egg-info/dependency_links.txt
+pharmacy_ordering.egg-info/requires.txt
+pharmacy_ordering.egg-info/top_level.txt
