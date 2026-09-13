@@ -3,9 +3,14 @@ name = "pharmacy-ordering"
 version = "0.1.0"
 description = "Pharmacy PBF price comparison application"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+  "pandas"
+]
 
 [project.optional-dependencies]
 dev = [
   "pytest",
 ]
+
+[tool.setuptools.packages.find]
+include = ["app*"]

@@ -3,5 +3,6 @@ Name: pharmacy-ordering
 Version: 0.1.0
 Summary: Pharmacy PBF price comparison application
 Requires-Python: >=3.12
+Requires-Dist: pandas
 Provides-Extra: dev
 Requires-Dist: pytest; extra == "dev"
