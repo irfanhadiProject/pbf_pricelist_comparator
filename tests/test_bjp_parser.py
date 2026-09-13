@@ -39,3 +39,20 @@ def test_bjp_parser_keeps_item_when_price_is_empty():
 
   assert item.hna is None
   assert item.hna_ppn is None
+
+def test_bjp_parser_skips_row_without_supplier_code():
+  parser = BJPParser()
+
+  items = parser.parse(
+    Path("tests/fixtures/bjp/invalid_rows.xlsx")
+  )
+
+  assert items == [
+    ParsedPricelistItem(
+      supplier_code="DEF456",
+      supplier_name="ACITRAL TAB 100'S",
+      supplier_unit="BOX",
+      hna=Decimal("15000"),
+      hna_ppn=Decimal("16650")
+    )
+  ]
