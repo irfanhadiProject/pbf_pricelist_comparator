@@ -47,7 +47,7 @@ CREATE TABLE pharmacy_items (
   stock_quantity REAL,
   purchase_item_id INTEGER,
   FOREIGN KEY (source_id) REFERENCES catalog_sources(id),
-  FOREIGN KEY (purchase_item_id) REFERENCES purchase_item(id)
+  FOREIGN KEY (purchase_item_id) REFERENCES purchase_items(id)
 );
 
 CREATE TABLE supplier_products (
