@@ -4,12 +4,12 @@ from pathlib import Path
 from app.models import ParsedPricelistItem
 from app.parsers.bjp import BJPParser
 
-FIXTURE_PATH = Path("tests/fixtures/bjp_test.xlsx")
-
 def test_bjp_parser_reads_pricelist():
   parser = BJPParser()
 
-  items = parser.parse(FIXTURE_PATH)
+  items = parser.parse(
+    Path("tests/fixtures/bjp/valid_pricelist.xlsx")
+  )
 
   assert items == [
     ParsedPricelistItem(
@@ -27,3 +27,15 @@ def test_bjp_parser_reads_pricelist():
       hna_ppn=Decimal("16500")
     ),
   ]
+
+def test_bjp_parser_keeps_item_when_price_is_empty():
+  parser = BJPParser()
+
+  items = parser.parse(
+    Path("tests/fixtures/bjp/empty_price.xlsx")
+  )
+
+  item = next(item for item in items if item.supplier_code == "DEF456")
+
+  assert item.hna is None
+  assert item.hna_ppn is None
