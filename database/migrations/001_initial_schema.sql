@@ -52,7 +52,7 @@ CREATE TABLE pharmacy_items (
   FOREIGN KEY (purchase_item_id) REFERENCES purchase_item(id)
 );
 
-CREATE TABLE suppliers_products (
+CREATE TABLE supplier_products (
   id INTEGER PRIMARY KEY,
   supplier_id INTEGER NOT NULL,
   supplier_code TEXT NOT NULL,
@@ -66,15 +66,13 @@ CREATE TABLE suppliers_products (
 CREATE TABLE pricelist_imports (
   id INTEGER PRIMARY KEY,
   supplier_id INTEGER NOT NULL,
-  supplier_code TEXT NOT NULL,
-  supplier_name TEXT NOT NULL,
-  supplier_unit TEXT NOT NULL,
-  purchase_item_id INTEGER,
-  FOREIGN KEY (supplier_id) REFERENCES supplier(id),
-  FOREIGN KEY (purchase_item_id) REFERENCES purchase_items(id)
+  source_filename TEXT NOT NULL,
+  effective_date TEXT NOT NULL,
+  imported_at TEXT NOT NULL,
+  FOREIGN KEY (supplier_id) REFERENCES suppliers(id)
 );
 
-CREATE TABLE pricelist_imports (
+CREATE TABLE pricelist_items (
   id INTEGER PRIMARY KEY,
   supplier_product_id INTEGER NOT NULL,
   pricelist_import_id INTEGER NOT NULL,
