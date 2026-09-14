@@ -1,3 +1,4 @@
+import pytest
 from decimal import Decimal
 from pathlib import Path
 
@@ -73,3 +74,71 @@ def test_bjp_parser_skips_row_without_supplier_name():
       hna_ppn=Decimal("16650")
     )
   ]
+
+def test_bjp_parser_skips_row_without_brand():
+  parser = BJPParser()
+
+  items = parser.parse(
+    Path("tests/fixtures/bjp/invalid_brand.xlsx")
+  )
+
+  assert items == [
+    ParsedPricelistItem(
+      supplier_code="DEF456",
+      supplier_name="ACITRAL TAB 100'S",
+      supplier_unit="BOX",
+      hna=Decimal("15000"),
+      hna_ppn=Decimal("16650")
+    )
+  ]
+
+def test_bjp_parser_skips_row_without_supplier_unit():
+  parser = BJPParser()
+
+  items = parser.parse(
+    Path("tests/fixtures/bjp/invalid_unit.xlsx")
+  )
+
+  assert items == [
+    ParsedPricelistItem(
+      supplier_code="DEF456",
+      supplier_name="ACITRAL TAB 100'S",
+      supplier_unit="BOX",
+      hna=Decimal("15000"),
+      hna_ppn=Decimal("16650")
+    )
+  ]
+
+def test_bjp_parser_rejects_changed_header():
+  parser = BJPParser()
+
+  with pytest.raises(ValueError):
+    parser.parse(
+      Path("tests/fixtures/bjp/invalid_header.xlsx")
+    )
+
+def test_bjp_parser_accepts_whitespace_in_header():
+  parser = BJPParser()
+
+  items = parser.parse(
+    Path("tests/fixtures/bjp/header_with_whitespace.xlsx")
+  )
+
+  assert len(items) == 2
+
+def test_bjp_parser_rejects_missing_header():
+  parser = BJPParser()
+
+  with pytest.raises(ValueError):
+    parser.parse(
+      Path("tests/fixtures/bjp/missing_header.xlsx")
+    )
+
+def test_bjp_parser_allow_additional_header():
+  parser = BJPParser()
+
+  items = parser.parse(
+    Path("tests/fixtures/bjp/additional_column.xlsx")
+  )
+
+  assert len(items) == 2
