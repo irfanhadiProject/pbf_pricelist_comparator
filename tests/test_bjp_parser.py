@@ -56,3 +56,20 @@ def test_bjp_parser_skips_row_without_supplier_code():
       hna_ppn=Decimal("16650")
     )
   ]
+
+def test_bjp_parser_skips_row_without_supplier_name():
+  parser = BJPParser()
+
+  items = parser.parse(
+    Path("tests/fixtures/bjp/invalid_name.xlsx")
+  )
+
+  assert items == [
+    ParsedPricelistItem(
+      supplier_code="DEF456",
+      supplier_name="ACITRAL TAB 100'S",
+      supplier_unit="BOX",
+      hna=Decimal("15000"),
+      hna_ppn=Decimal("16650")
+    )
+  ]

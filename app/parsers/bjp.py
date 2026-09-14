@@ -23,7 +23,10 @@ class BJPParser:
     for _, row in dataframe.iterrows():
       if pd.isna(row["Kode Item"]):
         continue
-      
+
+      if pd.isna(row["Nama Item"]):
+        continue
+
       item = ParsedPricelistItem(
         supplier_code=row["Kode Item"],
         supplier_name=row["Nama Item"],
