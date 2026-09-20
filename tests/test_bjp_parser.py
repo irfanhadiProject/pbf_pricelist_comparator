@@ -167,3 +167,32 @@ def test_bjp_parser_trims_surrounding_whitespace(
   item = items[0]
 
   assert getattr(item, attribute) == expected
+
+@pytest.mark.parametrize(
+  "fixture_name",
+  [
+    "whitespace_only_code.xlsx",
+    "whitespace_only_name.xlsx",
+    "whitespace_only_brand.xlsx",
+    "whitespace_only_unit.xlsx"
+  ]
+)
+
+def test_bjp_parser_skips_row_with_whitespace_only_required_field(
+  fixture_name
+):
+  parser = BJPParser()
+
+  items = parser.parse(
+    Path("tests/fixtures/bjp") / fixture_name
+  )
+
+  assert items == [
+    ParsedPricelistItem(
+      supplier_code="DEF456",
+      supplier_name="ACETYLCYSTEIN 200 MG 100'S CAPS",
+      supplier_unit="BOX",
+      hna=Decimal("10000"),
+      hna_ppn=Decimal("11100")
+    )
+  ]
