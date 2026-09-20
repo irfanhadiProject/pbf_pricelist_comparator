@@ -11,6 +11,17 @@ def _to_decimal(value) -> Decimal | None:
 
   return Decimal(str(value))
 
+def _normalize_required_text(value) -> str | None:
+  if pd.isna(value):
+    return None
+
+  value = value.strip()
+
+  if not value:
+    return None
+  
+  return value
+
 REQUIRED_HEADER = {
   "kode item",
   "nama item",
@@ -41,26 +52,32 @@ class BJPParser:
     items = []
 
     for _, row in dataframe.iterrows():
-      if pd.isna(row["kode item"]):
-        continue
+      item = self._parse_row(row)
 
-      if pd.isna(row["nama item"]):
-        continue
-
-      if pd.isna(row["merk"]):
-        continue
-
-      if pd.isna(row["satuan"]):
-        continue
-      
-      item = ParsedPricelistItem(
-        supplier_code=row["kode item"],
-        supplier_name=row["nama item"],
-        supplier_unit=row["satuan"],
-        hna=_to_decimal(row["hna"]),
-        hna_ppn=_to_decimal(row["hna+ppn"])
-      )
-
-      items.append(item)
+      if item is not None:
+        items.append(item)
 
     return items
+
+  def _parse_row(self, row) -> ParsedPricelistItem | None:
+    supplier_code = _normalize_required_text(row["kode item"])
+    supplier_name = _normalize_required_text(row["nama item"])
+    brand = _normalize_required_text(row["merk"])
+    supplier_unit = _normalize_required_text(row["satuan"])
+
+    if (
+      supplier_code is None
+      or supplier_name is None
+      or brand is None
+      or supplier_unit is None
+    ):
+      return None
+
+    return ParsedPricelistItem(
+      supplier_code=supplier_code,
+      supplier_name=supplier_name,
+      supplier_unit=supplier_unit,
+      hna=_to_decimal(row["hna"]),
+      hna_ppn=_to_decimal(row["hna+ppn"])
+    )
+

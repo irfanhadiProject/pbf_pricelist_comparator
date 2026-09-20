@@ -142,3 +142,28 @@ def test_bjp_parser_allow_additional_header():
   )
 
   assert len(items) == 2
+
+@pytest.mark.parametrize(
+  "attribute, expected",
+  [
+    ("supplier_code", "ABC123"),
+    ("supplier_name", "ACETYLCYSTEIN 200 MG 100'S CAPS"),
+    ("supplier_unit", "BOX")
+  ]
+)
+
+def test_bjp_parser_trims_surrounding_whitespace(
+  attribute,
+  expected,
+):
+  parser = BJPParser()
+
+  items = parser.parse(
+    Path("tests/fixtures/bjp/whitespace_required_field.xlsx")
+  )
+
+  assert len(items) == 1
+
+  item = items[0]
+
+  assert getattr(item, attribute) == expected
