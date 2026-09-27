@@ -1,3 +1,4 @@
+from collections import Counter
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
@@ -38,21 +39,48 @@ REQUIRED_HEADER = {
 
 class BJPParser:
   def parse(self, file_path: Path) -> list[ParsedPricelistItem]:
-    dataframe = pd.read_excel(
+
+    # Validate raw header
+    raw_headers = pd.read_excel(
       file_path,
-      header = 1
+      header=None,
+      skiprows=1,
+      nrows=1
+    ).iloc[0].tolist()
+
+    # Normalized header
+    normalized_headers = [
+      column.strip().lower().replace(".", "")
+      for column in raw_headers
+    ]
+
+    # Check for duplicate header
+    duplicate_headers = sorted(
+      header
+      for header, count in Counter(normalized_headers).items()
+      if count > 1
     )
 
-    dataframe.columns = dataframe.columns.map(
-      lambda column: column.strip().lower().replace(".", "")
-    )
+    if duplicate_headers:
+      raise ValueError(
+        f"Duplicate headers: {', '.join(duplicate_headers)}"
+      )
 
-    missing_headers = sorted(REQUIRED_HEADER - set(dataframe.columns))
+    # Check required header
+    missing_headers = sorted(REQUIRED_HEADER - set(normalized_headers))
 
     if missing_headers:
       raise ValueError(
         f"Missing required headers: {', '.join(missing_headers)}"
       )
+
+    # Read main data
+    dataframe = pd.read_excel(
+      file_path,
+      header=1
+    )
+
+    dataframe.columns = normalized_headers
     
     items = []
 

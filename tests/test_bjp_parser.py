@@ -212,3 +212,14 @@ def test_bjp_parser_rejects_non_numeric_price(fixture_name):
     parser.parse(
       Path("tests/fixtures/bjp") / fixture_name
     )
+
+def test_bjp_parser_rejects_duplicate_header():
+  parser = BJPParser()
+
+  with pytest.raises(
+    ValueError,
+    match="Duplicate headers: kode item",
+  ):
+    parser.parse(
+      Path("tests/fixtures/bjp/duplicate_header.xlsx")
+    )
