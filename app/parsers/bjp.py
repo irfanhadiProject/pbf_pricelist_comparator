@@ -1,4 +1,4 @@
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 import pandas as pd
@@ -9,7 +9,12 @@ def _to_decimal(value) -> Decimal | None:
   if pd.isna(value):
     return None
 
-  return Decimal(str(value))
+  try:
+    return Decimal(str(value))
+  except InvalidOperation as error:
+    raise ValueError(
+      f"Invalid price value: {value}"
+    ) from error
 
 def _normalize_required_text(value) -> str | None:
   if pd.isna(value):

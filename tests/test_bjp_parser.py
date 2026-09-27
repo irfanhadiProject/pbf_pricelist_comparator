@@ -196,3 +196,19 @@ def test_bjp_parser_skips_row_with_whitespace_only_required_field(
       hna_ppn=Decimal("11100")
     )
   ]
+
+@pytest.mark.parametrize(
+  "fixture_name",
+  [
+    "non_numeric_hna.xlsx",
+    "non_numeric_hna_ppn.xlsx"
+  ]
+)
+
+def test_bjp_parser_rejects_non_numeric_price(fixture_name):
+  parser = BJPParser()
+
+  with pytest.raises(ValueError):
+    parser.parse(
+      Path("tests/fixtures/bjp") / fixture_name
+    )
