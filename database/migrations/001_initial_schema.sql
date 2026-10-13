@@ -58,7 +58,8 @@ CREATE TABLE supplier_products (
   supplier_unit TEXT NOT NULL,
   purchase_item_id INTEGER,
   FOREIGN KEY (supplier_id) REFERENCES suppliers(id),
-  FOREIGN KEY (purchase_item_id) REFERENCES purchase_item(id)
+  FOREIGN KEY (purchase_item_id) REFERENCES purchase_items(id),
+  UNIQUE (supplier_id, supplier_code)
 );
 
 CREATE TABLE pricelist_imports (
