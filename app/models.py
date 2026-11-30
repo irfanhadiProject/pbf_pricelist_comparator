@@ -16,3 +16,11 @@ class NormalizedPricelistItem:
   supplier_unit: str
   hna: Decimal | None
   hna_ppn: Decimal | None
+
+@dataclass
+class ParsedPharmacyItem:
+  source_item_id: int
+  source_code: str | None
+  source_name: str
+  stock_unit: str | None
+  stock_quantity: Decimal | None
